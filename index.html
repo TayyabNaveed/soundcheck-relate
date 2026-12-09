@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundcheck · Conference rehearsal</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><strong class="brand"><span>∿</span> Soundcheck</strong><nav id="tools" hidden>
+<button data-act="reset">Start over</button><button data-act="risks">What could break?</button>
+<button data-act="graph">View Relate graph</button></nav></header>
+<main>
+<section id="setup">
+  <div class="intro"><small>CONFERENCE REHEARSAL</small><h1>Who needs to <br>hear whom?</h1>
+  <p>Plan a live discussion, invite online viewers and hear what changes when they ask a question.</p></div>
+  <form id="event"><h2>Set the room</h2><p>One host leads the discussion.</p>
+    <fieldset><legend>Other panelists on stage</legend>
+      <label><input type="radio" name="panel" value="0">0</label><label><input type="radio" name="panel" value="1" checked>1</label><label><input type="radio" name="panel" value="2">2</label></fieldset>
+    <fieldset><legend>Guests joining by video</legend>
+      <label><input type="radio" name="guests" value="1" checked>1</label><label><input type="radio" name="guests" value="2">2</label></fieldset>
+    <fieldset><legend>Room speakers</legend>
+      <label><input type="radio" name="speakers" value="1">One</label><label><input type="radio" name="speakers" value="2" checked>Two</label></fieldset>
+    <p>Everyone hears the discussion. Each caller’s own voice stays out of their return.</p>
+    <button class="primary">Build with Relate →</button>
+  </form>
+</section>
+<section id="rehearsal" hidden>
+  <div class="headline"><div><small id="phase"></small><h1 id="title"></h1><p id="story"></p></div><div id="next"></div><button data-act="toggle" aria-expanded="true" aria-controls="editor">Hide panel</button></div>
+  <div id="workspace"><div class="monitor">
+  <div id="stage" aria-label="Conference stage"></div>
+  <div id="transport">
+    <button class="primary" data-act="play">▶ Play</button>
+    <div class="seats"><small>LISTEN AS</small><div id="listeners"></div></div>
+    <div class="now"><strong id="voice">Ready to listen</strong><meter id="level" min="0" max=".2" aria-label="Audio arriving"></meter></div>
+    <label class="volume">Volume <input id="volume" type="range" min="0" max="1" step=".01" value=".65"></label>
+  </div>
+  <div id="evidence"><button data-act="checks" id="checks"></button><span id="summary"></span><button data-act="graph">See how Relate knows →</button></div>
+  <p class="hint">Rehearsal voices are AI-generated. Some roles share a voice.</p></div>
+  <aside id="editor" aria-label="Event settings">
+    <div class="tabs"><button data-act="requirements">Requirements</button><button data-act="gear">Gear</button></div>
+    <div id="requirements">
+      <small>IN THE ROOM</small>
+      <label>Other panelists<select id="panel"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+      <label>Room attendance<input id="roomCount" type="number" min="1" placeholder="Optional"></label>
+      <label>Room speakers<select id="speakers"><option>1</option><option>2</option></select></label>
+      <label>Room questions<input id="roomQuestions" type="checkbox"></label>
+      <small>REMOTE</small>
+      <label>Video guests<select id="guests"><option>0</option><option>1</option><option>2</option></select></label>
+      <label>Online audience<input id="online" type="checkbox"></label>
+      <div id="viewers"><label>Online viewers<input id="onlineCount" type="number" min="1" placeholder="Optional"></label>
+      <label>Viewers can ask questions<input id="questions" type="checkbox"></label></div>
+    </div>
+    <div id="gear" hidden></div>
+    <div id="proposal" aria-live="polite"></div>
+    <div class="actions"><button data-act="apply" class="primary" disabled>Apply changes</button><button data-act="discard">Discard</button><button data-act="undo">Undo</button></div>
+  </aside></div>
+</section>
+<p id="status" role="status"></p>
+</main>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button data-act="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>

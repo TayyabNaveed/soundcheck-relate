@@ -1,0 +1,12 @@
+{
+  "name": "soundcheck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.js"
+  },
+  "dependencies": {
+    "@relate/relate-wasm": "1.4.0"
+  }
+}
