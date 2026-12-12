@@ -6,14 +6,21 @@
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header><strong class="brand"><span>∿</span> Soundcheck</strong><nav id="tools" hidden>
+<header><strong class="brand"><svg viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+  <path d="M5 17 C9 17 9 9 13 9 S17 25 21 25 S25 17 29 17"/>
+</svg>Soundcheck</strong><nav id="tools" hidden>
 <button data-act="reset">Start over</button><button data-act="risks">What could break?</button>
 <button data-act="graph">View Relate graph</button></nav></header>
 <main>
 <section id="setup">
-  <div class="intro"><small>CONFERENCE REHEARSAL</small><h1>Who needs to <br>hear whom?</h1>
-  <p>Plan a live discussion, invite online viewers and hear what changes when they ask a question.</p></div>
-  <form id="event"><h2>Set the room</h2><p>One host leads the discussion.</p>
+  <div class="intro"><small>CONFERENCE REHEARSAL</small><h1>Who <span>hears whom?</span></h1>
+  <p>Set up your panel, then listen from the room or a video guest’s seat before you go live.</p>
+  <button type="button" class="primary" id="open-setup" aria-haspopup="dialog" aria-controls="setup-dialog">Set up rehearsal <span aria-hidden="true">→</span></button></div>
+  <img class="conference-art" src="./conference-panel.webp" width="1200" height="614" alt="">
+</section>
+<dialog id="setup-dialog" aria-labelledby="setup-title">
+  <div class="dialog-head"><h2 id="setup-title">Set the room</h2><button type="button" id="close-setup" aria-label="Close setup">×</button></div>
+  <form id="event"><p>One host leads the discussion.</p>
     <fieldset><legend>Other panelists on stage</legend>
       <label><input type="radio" name="panel" value="0">0</label><label><input type="radio" name="panel" value="1" checked>1</label><label><input type="radio" name="panel" value="2">2</label></fieldset>
     <fieldset><legend>Guests joining by video</legend>
@@ -22,10 +29,11 @@
       <label><input type="radio" name="speakers" value="1">One</label><label><input type="radio" name="speakers" value="2" checked>Two</label></fieldset>
     <p>Everyone hears the discussion. Each caller’s own voice stays out of their return.</p>
     <button class="primary">Build with Relate →</button>
+    <p id="setup-error" role="alert"></p>
   </form>
-</section>
+</dialog>
 <section id="rehearsal" hidden>
-  <div class="headline"><div><small id="phase"></small><h1 id="title"></h1><p id="story"></p></div><div id="next"></div><button data-act="toggle" aria-expanded="true" aria-controls="editor">Hide panel</button></div>
+  <div class="headline"><div><small id="phase"></small><h1 id="title" tabindex="-1"></h1><p id="story"></p></div><div id="next"></div><button data-act="toggle" aria-expanded="true" aria-controls="editor">Hide panel</button></div>
   <div id="workspace"><div class="monitor">
   <div id="stage" aria-label="Conference stage"></div>
   <div id="transport">

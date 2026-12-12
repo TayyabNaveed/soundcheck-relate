@@ -3,9 +3,9 @@ import {readFile} from 'node:fs/promises';
 import {extname} from 'node:path';
 
 const engine = new URL('.', import.meta.resolve('@relate/relate-wasm'));
-const files = new Set(['index.html','style.css','app.js','audio.js','graph.js','worker.js',
+const files = new Set(['index.html','style.css','app.js','audio.js','graph.js','worker.js','conference-panel.webp',
   ...['host','panel','guest','online','room'].map(name=>'audio/'+name+'.wav')]);
-const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.wav':'audio/wav','.wasm':'application/wasm'};
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.wav':'audio/wav','.wasm':'application/wasm'};
 const port=Number(process.env.SOUNDCHECK_PORT ?? 4173);
 createServer(async (req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname.slice(1) || 'index.html';

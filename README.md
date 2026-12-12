@@ -27,7 +27,7 @@ The install downloads the pinned Relate package. After installation the rehearsa
 
 ## Try a rehearsal
 
-Keep the default panel and select **Build with Relate**. Press **Play** to start the sample voices.
+Select **Set up rehearsal**, keep the default panel, then select **Build with Relate**. Press **Play** to start the sample voices.
 
 | Action | What to listen or look for |
 | --- | --- |
@@ -69,4 +69,4 @@ Built for the [Relate by Neo4j Hackathon](https://relate.devpost.com/). The only
 
 The rehearsal uses four synthetic voices generated with [TTSMaker](https://ttsmaker.com/) under its [audio usage terms](https://ttsmaker.com/terms-of-service). The online viewer introduces themselves as joining remotely. The room microphone uses a shorter cut of the same question. FFmpeg trims the recordings and balances playback levels. All audio ships with the demo.
 
-OpenAI Codex assisted development, testing and documentation. No AI model runs during rehearsal. The screenshots come from the working application.
+OpenAI Codex assisted development, testing and documentation. The landing illustration was generated with OpenAI image generation. No AI model runs during rehearsal. The screenshots come from the working application.

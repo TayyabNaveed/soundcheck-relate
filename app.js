@@ -334,17 +334,40 @@ function graph() {
       <pre>${escape(JSON.stringify(rows,null,2))}</pre></details>`).join('')}`);
 }
 
+const setupDialog=$('setup-dialog');
+let setupSession=0;
+setupDialog.onclose=()=>{
+  if (!$('setup').hidden && !setupDialog.open) $('open-setup').focus();
+};
+$('open-setup').onclick=()=>{
+  $('setup-error').textContent='';
+  setupSession++;
+  setupDialog.showModal();
+};
+$('close-setup').onclick=()=>setupDialog.close();
 $('event').onsubmit=event=>{
   event.preventDefault();
+  const session=setupSession;
   const values=Object.fromEntries(new FormData(event.target));
   run(async()=>{
     const input={panel:+values.panel,guests:+values.guests,speakers:+values.speakers,roomCount:null,roomQuestions:false,online:false,onlineCount:null,questions:false};
-    applied=snapshot(input,await calculate(input));
+    $('setup-error').textContent='';
+    let data;
+    try {
+      data=await calculate(input);
+    } catch (error) {
+      if (session===setupSession && setupDialog.open) $('setup-error').textContent=error.message;
+      return;
+    }
+    if (session!==setupSession || !setupDialog.open) return;
+    applied=snapshot(input,data);
+    setupDialog.close();
     undo=null;tab='requirements';audition='';
     resetDraft();
     $('setup').hidden=true;$('rehearsal').hidden=$('tools').hidden=false;
     $('editor').hidden=false;control('toggle').textContent='Hide panel';control('toggle').setAttribute('aria-expanded','true');
     listenTo(applied,'room',false,false);
+    $('title').focus();
   });
 };
 $('volume').oninput=event=>audio.setVolume(Number(event.target.value));
@@ -357,7 +380,7 @@ document.addEventListener('click',event=>{
     switch(act) {
       case 'reset':
         invalidate();applied=null;audio.stop();result=null;failure=null;questionOnly=false;
-        $('setup').hidden=false;$('rehearsal').hidden=$('tools').hidden=true;break;
+        $('setup').hidden=false;$('rehearsal').hidden=$('tools').hidden=true;$('open-setup').focus();break;
       case 'toggle':
         $('editor').hidden=!$('editor').hidden;
         target.textContent=$('editor').hidden?'Show panel':'Hide panel';
